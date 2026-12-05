@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!--
+	Portafolio de Daniela Ávila Brenes · AZ-0163 Gestión y Visualización de Datos · UCR · II Ciclo 2026
+	Base: Massively by HTML5 UP (html5up.net, licencia CCA 3.0). Diseño y estilos propios en assets/css/estilo.css
+-->
+<html lang="es">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Caso 3 · SuperStore · Portafolio de Daniela Ávila Brenes</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+	<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+	<link rel="stylesheet" href="assets/css/estilo.css" />
+</head>
+<body>
+
+	<header class="cabecera">
+		<div class="contenedor">
+			<a href="index.html" class="marca"><span class="monograma">DA</span>Daniela Ávila</a>
+			<button class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i class="fas fa-bars"></i></button>
+			<nav aria-label="Principal">
+				<ul class="menu" id="menu">
+					<li><a href="index.html">Inicio</a></li>
+					<li><a href="index.html#proyectos">Proyectos</a></li>
+					<li><a href="caso1.html">Caso 1</a></li>
+					<li><a href="caso2.html">Caso 2</a></li>
+					<li><a href="caso3.html" class="activo">Caso 3</a></li>
+					<li><a href="index.html#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+	<section class="seccion oscura cuadricula-fondo caso-hero" id="arriba">
+		<div class="contenedor">
+			<nav class="miga" aria-label="Ruta de navegación">
+				<a href="index.html"><i class="fas fa-home"></i> Portafolio</a><span>/</span><a href="index.html#proyectos">Proyectos</a><span>/</span>Caso 3
+			</nav>
+							<header class="major">
+								<span class="date">Caso 3 · II Ciclo 2026</span>
+								<h1>SuperStore: Power BI + Python</h1>
+								<p>Dashboard con análisis estadístico y de aprendizaje automático integrado mediante visuales de Python.</p>
+							</header>
+							<ul class="etiquetas"><li>Power BI</li><li>DAX</li><li>Python</li><li>scikit-learn</li><li>statsmodels</li></ul>
+							
+		</div>
+	</section>
+
+	<div class="contenedor caso-layout">
+		<nav aria-label="Fases del caso">
+			<ul class="fases"><li><a href="#problema">1. Problema</a></li><li><a href="#obtencion">2. Obtención</a></li><li><a href="#etl">3. Limpieza y ETL</a></li><li><a href="#modelado">4. Modelado</a></li><li><a href="#visualizacion">5. Visualización</a></li><li><a href="#hallazgos">6. Hallazgos</a></li><li><a href="#documentacion">7. Documentación</a></li></ul>
+		</nav>
+		<div class="caso-contenido">
+
+
+							<div class="fase" id="problema">
+								<h3>1. Definición del problema y preguntas</h3>
+								<p>La base SuperStore registra las ventas de una cadena minorista de artículos de oficina, mobiliario y tecnología
+								en Estados Unidos. El proyecto responde tres preguntas:</p>
+								<ol>
+									<li>¿Qué variables presentan mayor correlación con el beneficio total?</li>
+									<li>¿Existen diferencias significativas en la satisfacción del cliente según la región o la categoría?</li>
+									<li>¿Cómo se comportan las ventas en el tiempo y qué tendencia se espera para los próximos meses?</li>
+								</ol>
+							</div>
+
+							<div class="fase" id="obtencion">
+								<h3>2. Obtención de datos</h3>
+								<p><code>Superstore_Dataset.xlsx</code> con dos hojas: <strong>Orders</strong> (5.899 líneas, 19 columnas,
+								3.002 pedidos entre enero de 2019 y diciembre de 2020) y <strong>Returns</strong> (pedidos devueltos).</p>
+							</div>
+
+							<div class="fase" id="etl">
+								<h3>3. Limpieza y transformación (ETL)</h3>
+								<ul>
+									<li>Tipificación explícita de columnas con configuración regional “es”; eliminación de duplicados por Row ID y de la columna Country (valor único).</li>
+									<li><strong>Recortar</strong> y <strong>limpiar</strong> en todas las columnas de texto para evitar valores repetidos en los segmentadores.</li>
+									<li><strong>Fechas de envío inválidas:</strong> 42 pedidos de fines de diciembre de 2020 tenían envío en enero de 2019. En lugar de eliminarlos,
+									se creó <em>Ship date final</em> (suma dos años cuando el envío es anterior al pedido) y la bandera <em>Ship date corregida</em>.
+									Tras la corrección, los días de envío quedan entre 0 y 8.</li>
+									<li><strong>Returns desfasada:</strong> al sumar dos años a los ID, 182 de 296 pedidos devueltos coinciden con Orders
+									(con cualquier otro desfase, cero). Se incorporaron en la columna <em>Returned</em>.</li>
+								</ul>
+							</div>
+
+							<div class="fase" id="modelado">
+								<h3>4. Modelado de datos (DAX)</h3>
+								<ul>
+									<li><strong>Tabla Calendar</strong> (2019–2020) marcada como tabla de fechas, relación 1:* con Order Date.</li>
+									<li><strong>Columnas calculadas:</strong> Shipping Days, Unit Price, Profit Status y Returned.</li>
+									<li><strong>Medidas:</strong> ventas y beneficio totales, margen, pedidos, tasa de devolución (por pedido, no por línea),
+									días de envío promedio, % de líneas con pérdida y crecimiento interanual.</li>
+								</ul>
+								<p>Para Python, todos los visuales incluyen Row ID (Power BI elimina filas duplicadas del <code>dataset</code>),
+								los campos numéricos van en “No resumir” y las fechas se usan sin jerarquía.</p>
+							</div>
+
+							<div class="fase" id="visualizacion">
+								<h3>5. Visualización</h3>
+								<h4>Pregunta 1 · Correlación con el beneficio</h4>
+								<p>Se usó Spearman y no Pearson porque el beneficio es muy asimétrico (entre unos −6.600 y +8.400 USD por línea).
+								Luego, un Random Forest sobre asinh(beneficio) con importancia por permutación permitió comparar variables
+								numéricas y categóricas (R² ≈ 0,36 con validación cruzada de cinco pliegues).</p>
+								<div class="row">
+									<div class="col-6 col-12-small">
+										<figure><img src="images/caso3/correlacion-spearman.png" alt="Matriz de correlación de Spearman" />
+										<figcaption>Figura 1. Correlación de Spearman entre beneficio y variables numéricas.</figcaption></figure>
+									</div>
+									<div class="col-6 col-12-small">
+										<figure><img src="images/caso3/importancia-variables.png" alt="Importancia de variables" />
+										<figcaption>Figura 2. Importancia por permutación (Random Forest).</figcaption></figure>
+									</div>
+								</div>
+
+								<h4>Pregunta 2 · Satisfacción del cliente</h4>
+								<p>Como no hay medida directa de satisfacción, se usó la tasa de devolución como proxy, con intervalos de
+								confianza de Wilson al 95 %, prueba χ² de independencia y V de Cramer.</p>
+								<figure><img src="images/caso3/devoluciones-ic.png" alt="Tasa de devolución con intervalos de confianza" />
+								<figcaption>Figura 3. Tasa de devolución con IC 95 % de Wilson, prueba χ² y V de Cramer.</figcaption></figure>
+
+								<h4>Pregunta 3 · Ventas en el tiempo</h4>
+								<p>Holt-Winters con tendencia aditiva y estacionalidad multiplicativa de 12 meses, media móvil de tres meses y
+								pronóstico a seis meses con bandas del 80 % y 95 % (MAPE = 13 %).</p>
+								<figure><img src="images/caso3/pronostico-holt-winters.png" alt="Pronóstico Holt-Winters" />
+								<figcaption>Figura 4. Serie mensual de ventas y pronóstico Holt-Winters.</figcaption></figure>
+
+								<h4>Dashboard</h4>
+								<figure><img src="images/caso3/dashboard.png" alt="Dashboard interactivo del caso 3" />
+								<figcaption>Figura 5. Dashboard interactivo en Power BI Desktop.</figcaption></figure>
+							</div>
+
+							<div class="fase" id="hallazgos">
+								<h3>6. Hallazgos y recomendaciones</h3>
+								<div class="cifras">
+									<div><span>ρ = 0,51</span><small>Ventas vs. beneficio</small></div>
+									<div><span>18,6 %</span><small>Líneas con pérdida</small></div>
+									<div><span>12,7 %</span><small>Devoluciones en West</small></div>
+									<div><span>+20,4 %</span><small>Ventas 2020 vs. 2019</small></div>
+								</div>
+								<ul>
+									<li><strong>Beneficio:</strong> lo explican sobre todo la subcategoría y el tamaño de la venta. Copiers, Accessories y Phones generan la mayor parte del beneficio; Tables, Supplies y Bookcases, pérdidas.</li>
+									<li><strong>Satisfacción:</strong> difiere por región (χ² = 109,5; p &lt; 0,001; V = 0,19) pero no por categoría (p = 0,25). West devuelve 12,7 % de sus pedidos frente a 2,8–3,1 % en el resto, sin diferencias en días de envío.</li>
+									<li><strong>Tiempo:</strong> el cuarto trimestre concentra el 38 % de las ventas; el pronóstico para enero–junio de 2021 es de unos 314.000 USD (orientativo: solo hay 24 meses).</li>
+								</ul>
+								<p><strong>Recomendaciones:</strong> revisar precios y descuentos de Tables, Supplies, Bookcases y Furniture; investigar
+								las devoluciones en West; planificar inventario y personal para septiembre–diciembre; e incorporar a la base una
+								medida directa de satisfacción y la columna de descuento.</p>
+							</div>
+
+							<div class="fase" id="documentacion">
+								<h3>7. Documentación</h3>
+								<p>Los archivos del proyecto están en el repositorio de GitHub:</p>
+								<ul>
+									<li><a href="https://github.com/Aviliux/Portafolio/tree/main/archivos">Archivos del portafolio en GitHub</a></li>
+									<li>Informe completo (.docx / .pdf)</li>
+									<li><a href="archivos/caso3.pbix" download>Descargar el archivo de Power BI (.pbix)</a> y scripts de Python (.py)</li>
+								</ul>
+								<ul class="actions">
+									<li><a href="https://github.com/Aviliux" class="button"><i class="fab fa-github"></i> Ver en GitHub</a></li>
+								</ul>
+							</div>
+			<nav class="paginacion" aria-label="Otros casos"><a href="caso2.html"><small>← Caso anterior</small><strong>Una constelación para el comercio minorista</strong></a><a href="index.html#contacto" class="sig"><small>Fin del recorrido →</small><strong>Contacto</strong></a></nav>
+		</div>
+	</div>
+	</main>
+
+	<footer class="pie">
+		<div class="contenedor">
+			<span>© 2026 Daniela Ávila Brenes · AZ-0163 Gestión y Visualización de Datos · UCR</span>
+			<span><a href="index.html">Volver al portafolio</a></span>
+		</div>
+	</footer>
+
+	<a href="#arriba" class="arriba" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></a>
+
+	<script src="assets/js/portafolio.js"></script>
+</body>
+</html>

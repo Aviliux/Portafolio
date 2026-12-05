@@ -1,12 +1,11 @@
-[README.md](https://github.com/user-attachments/files/35894726/README.md)
 # Del campo a los datos · Portafolio de Gestión y Visualización de Datos
 
 Portafolio digital de **Daniela Ávila Brenes** (C10780), desarrollado para el curso **AE-0163 Gestión y Visualización de Datos**
 de la Escuela de Economía Agrícola y Agronegocios, Universidad de Costa Rica, Sede Rodrigo Facio · II Ciclo 2026.
 Docente: Melissa Gamboa Naranjo.
 
-🌐 **Ver el portafolio:** https://TU-USUARIO.github.io/TU-REPOSITORIO/
-<!-- TODO: reemplazar por el enlace de GitHub Pages -->
+🌐 **Ver el portafolio:** https://aviliux.github.io/Portafolio/  
+👩‍💻 **GitHub:** https://github.com/Aviliux
 
 ---
 

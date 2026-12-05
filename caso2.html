@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+	Portafolio de Daniela Ávila Brenes · AZ-0163 Gestión y Visualización de Datos · UCR · II Ciclo 2026
+	Base: Massively by HTML5 UP (html5up.net, licencia CCA 3.0). Diseño y estilos propios en assets/css/estilo.css
+-->
+<html lang="es">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Caso 2 · ContosoRetailDW · Portafolio de Daniela Ávila Brenes</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+	<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+	<link rel="stylesheet" href="assets/css/estilo.css" />
+</head>
+<body>
+
+	<header class="cabecera">
+		<div class="contenedor">
+			<a href="index.html" class="marca"><span class="monograma">DA</span>Daniela Ávila</a>
+			<button class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i class="fas fa-bars"></i></button>
+			<nav aria-label="Principal">
+				<ul class="menu" id="menu">
+					<li><a href="index.html">Inicio</a></li>
+					<li><a href="index.html#proyectos">Proyectos</a></li>
+					<li><a href="caso1.html">Caso 1</a></li>
+					<li><a href="caso2.html" class="activo">Caso 2</a></li>
+					<li><a href="caso3.html">Caso 3</a></li>
+					<li><a href="index.html#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+	<section class="seccion oscura cuadricula-fondo caso-hero" id="arriba">
+		<div class="contenedor">
+			<nav class="miga" aria-label="Ruta de navegación">
+				<a href="index.html"><i class="fas fa-home"></i> Portafolio</a><span>/</span><a href="index.html#proyectos">Proyectos</a><span>/</span>Caso 2
+			</nav>
+							<header class="major">
+								<span class="date">Caso 2 · II Ciclo 2026</span>
+								<h1>Constelación de hechos en ContosoRetailDW</h1>
+								<p>Modelo dimensional que integra ventas en tienda, ventas en línea e inventario para responder preguntas que ninguna tabla responde por sí sola.</p>
+							</header>
+							<ul class="etiquetas"><li>SQL Server</li><li>Power Query</li><li>Power BI</li><li>Modelado dimensional</li><li>Storytelling</li></ul>
+							
+		</div>
+	</section>
+
+	<div class="contenedor caso-layout">
+		<nav aria-label="Fases del caso">
+			<ul class="fases"><li><a href="#problema">1. Problema</a></li><li><a href="#obtencion">2. Obtención</a></li><li><a href="#etl">3. Limpieza y ETL</a></li><li><a href="#modelado">4. Modelado</a></li><li><a href="#visualizacion">5. Visualización</a></li><li><a href="#hallazgos">6. Hallazgos</a></li><li><a href="#documentacion">7. Documentación</a></li></ul>
+		</nav>
+		<div class="caso-contenido">
+
+
+							<div class="fase" id="problema">
+								<h3>1. Definición del problema y preguntas</h3>
+								<p>En el comercio minorista cada proceso (ventas físicas, ventas en línea, inventario, promociones, planificación) genera su propio registro,
+								pero todos comparten fecha, producto, tienda y moneda. Sin un modelo que reconozca esas relaciones no se puede saber,
+								por ejemplo, cuánto representan las ventas en línea o qué productos venden mucho y además acumulan inventario.</p>
+								<ol>
+									<li>¿Cómo evolucionan las ventas a lo largo de los años?</li>
+									<li>¿Qué peso tiene el canal en línea en las ventas y cómo cambia entre 2007 y 2009?</li>
+									<li>¿Qué categorías combinan alto volumen de ventas con inventario elevado?</li>
+								</ol>
+							</div>
+
+							<div class="fase" id="obtencion">
+								<h3>2. Obtención de datos</h3>
+								<p>Se usó <strong>ContosoRetailDW</strong>, el almacén de datos de demostración de Microsoft para el sector minorista,
+								con ocho tablas de hechos y más de doce dimensiones. Se eligieron tres tablas de hechos por su relación con el negocio
+								minorista y porque comparten dimensiones clave.</p>
+								<div class="table-wrapper">
+									<table>
+										<thead><tr><th>Tabla de hechos</th><th>Contenido</th><th>Medidas</th></tr></thead>
+										<tbody>
+											<tr><td>FactSales</td><td>Ventas diarias por tienda y producto</td><td>SalesQuantity, SalesAmount, TotalCost, DiscountAmount, ReturnAmount</td></tr>
+											<tr><td>FactOnlineSales</td><td>Transacciones de la tienda en línea, por línea de pedido</td><td>SalesQuantity, SalesAmount, TotalCost, DiscountAmount, ReturnAmount</td></tr>
+											<tr><td>FactInventory</td><td>Inventario semanal por tienda y producto</td><td>OnHandQuantity, OnOrderQuantity, SafetyStockQuantity, DaysInStock, Aging</td></tr>
+										</tbody>
+									</table>
+								</div>
+								<p>Se descartaron FactSalesQuota, FactStrategyPlan, FactExchangeRate y FactITMachine por presentar dimensiones distintas
+								o quedar fuera del proceso comercial que se busca estudiar.</p>
+							</div>
+
+							<div class="fase" id="etl">
+								<h3>3. Limpieza y transformación (ETL)</h3>
+								<p>Las tablas se cargaron desde SQL a Power BI mediante importación y se transformaron en Power Query.
+								Las columnas de fecha venían con hora, por lo que se ajustaron y se marcó la tabla de fechas para evitar
+								problemas de formato en el análisis temporal.</p>
+							</div>
+
+							<div class="fase" id="modelado">
+								<h3>4. Modelado de datos</h3>
+								<p>Un <strong>modelo de constelación de hechos</strong> usa varias tablas de hechos que comparten dimensiones comunes,
+								lo que permite analizar procesos relacionados y reutilizar dimensiones, a cambio de mayor complejidad de diseño
+								(Salcán, 2025). A diferencia del modelo estrella, donde las dimensiones se conectan directamente a una sola tabla de hechos,
+								y del copo de nieve, donde las dimensiones se ramifican en otras (Cedeño, 2006), la constelación integra varios procesos
+								de negocio en un mismo modelo.</p>
+								<div class="cifras">
+									<div><span>3</span><small>Tablas de hechos</small></div>
+									<div><span>4</span><small>Dimensiones comunes</small></div>
+									<div><span>16</span><small>Relaciones 1:*</small></div>
+								</div>
+								<p><strong>Dimensiones comunes:</strong> DimDate, DimProduct, DimStore y DimCurrency, compartidas por las tres tablas de hechos.
+								DimPromotion se comparte de forma parcial entre FactSales y FactOnlineSales. Todas las relaciones son de uno a muchos,
+								con el filtro de la dimensión hacia el hecho en una sola dirección.</p>
+								<figure>
+									<img src="images/caso2/modelo-constelacion.png" alt="Modelo de constelación de hechos en Power BI" />
+									<figcaption>Figura 1. Modelo de Power BI con la constelación de hechos para ContosoRetailDW.</figcaption>
+								</figure>
+								<div class="table-wrapper">
+									<table>
+										<thead><tr><th>Tabla de hechos</th><th>Llave</th><th>Dimensión</th></tr></thead>
+										<tbody>
+											<tr><td>FactSales</td><td>DateKey</td><td>DimDate</td></tr>
+											<tr><td>FactSales</td><td>StoreKey</td><td>DimStore</td></tr>
+											<tr><td>FactSales</td><td>ProductKey</td><td>DimProduct</td></tr>
+											<tr><td>FactSales</td><td>ChannelKey</td><td>DimChannel</td></tr>
+											<tr><td>FactSales</td><td>PromotionKey</td><td>DimPromotion</td></tr>
+											<tr><td>FactSales</td><td>CurrencyKey</td><td>DimCurrency</td></tr>
+											<tr><td>FactOnlineSales</td><td>DateKey</td><td>DimDate</td></tr>
+											<tr><td>FactOnlineSales</td><td>StoreKey</td><td>DimStore</td></tr>
+											<tr><td>FactOnlineSales</td><td>ProductKey</td><td>DimProduct</td></tr>
+											<tr><td>FactOnlineSales</td><td>PromotionKey</td><td>DimPromotion</td></tr>
+											<tr><td>FactOnlineSales</td><td>CurrencyKey</td><td>DimCurrency</td></tr>
+											<tr><td>FactOnlineSales</td><td>CustomerKey</td><td>DimCustomer</td></tr>
+											<tr><td>FactInventory</td><td>DateKey</td><td>DimDate</td></tr>
+											<tr><td>FactInventory</td><td>StoreKey</td><td>DimStore</td></tr>
+											<tr><td>FactInventory</td><td>ProductKey</td><td>DimProduct</td></tr>
+											<tr><td>FactInventory</td><td>CurrencyKey</td><td>DimCurrency</td></tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+
+							<div class="fase" id="visualizacion">
+								<h3>5. Visualización</h3>
+								<p>Una sola página dirigida a la gerencia, que se lee de arriba hacia abajo y de lo general a lo específico. Cinco tarjetas
+								resumen los indicadores clave (ventas totales, unidades vendidas, ventas en línea, días promedio en stock y porcentaje en línea)
+								y cuatro visuales responden las tres preguntas. Cada título está redactado como conclusión.</p>
+								<figure>
+									<img src="images/caso2/dashboard.png" alt="Dashboard de ventas, canal en línea e inventario de ContosoRetailDW" />
+									<figcaption>Figura 2. Dashboard de ContosoRetailDW en Power BI.</figcaption>
+								</figure>
+							</div>
+
+							<div class="fase" id="hallazgos">
+								<h3>6. Hallazgos y recomendaciones</h3>
+								<div class="cifras">
+									<div><span>≈ 12 mil M</span><small>Ventas totales (USD)</small></div>
+									<div><span>≈ −18 %</span><small>Ventas 2009 vs. 2007</small></div>
+									<div><span>21,9 %</span><small>Peso del canal en línea</small></div>
+									<div><span>49</span><small>Días promedio en stock</small></div>
+								</div>
+								<ul>
+									<li><strong>Evolución:</strong> las ventas bajan cada año, con una caída aproximada del 18 % entre 2007 y 2009, concentrada en las tiendas físicas.</li>
+									<li><strong>Marcas:</strong> Contoso (22,1 %) y Fabrikam (19,2 %) concentran el 41 % de las ventas en tienda; Tailspin Toys aporta el 1,1 %.</li>
+									<li><strong>Canal en línea:</strong> pasa de ≈ 1,0 mil millones de USD en 2007 a ≈ 0,85 mil millones en 2008 y se mantiene en 2009. Su peso sube en 2009 porque caen las tiendas, no porque crezca.</li>
+									<li><strong>Ventas e inventario:</strong> la clase Economy concentra ambos; Contoso Economy supera los 13 millones de unidades vendidas con ≈ 170 mil en inventario promedio. Le sigue una marca de la clase Regular (≈ 5,4 millones vendidas y ≈ 100 mil en inventario), que rota más lento. En promedio, los productos permanecen 49 días en stock.</li>
+								</ul>
+								<p><strong>Recomendaciones:</strong> identificar con DimStore qué tiendas explican la caída; reducir la dependencia de pocas marcas;
+								invertir en el canal en línea para que crezca y no solo se mantenga; revisar la reposición de las marcas que rotan lento
+								y vigilar el stock de seguridad de las que venden mucho con poco inventario; y ampliar el modelo con FactSalesQuota
+								para comparar ventas reales con metas.</p>
+							</div>
+
+							<div class="fase" id="documentacion">
+								<h3>7. Documentación</h3>
+								<p>Los archivos del proyecto están en el repositorio de GitHub:</p>
+								<ul>
+									<li><a href="https://github.com/Aviliux/Portafolio/tree/main/archivos">Archivos del portafolio en GitHub</a></li>
+									<li>Informe completo (.docx / .pdf)</li>
+									<li><a href="archivos/caso2.pbix" download>Descargar el archivo de Power BI (.pbix)</a></li>
+								</ul>
+								<ul class="actions">
+									<li><a href="https://github.com/Aviliux" class="button"><i class="fab fa-github"></i> Ver en GitHub</a></li>
+								</ul>
+							</div>
+			<nav class="paginacion" aria-label="Otros casos"><a href="caso1.html"><small>← Caso anterior</small><strong>Vender más no siempre es ganar más</strong></a><a href="caso3.html" class="sig"><small>Siguiente caso →</small><strong>Beneficio, devoluciones y pronóstico en SuperStore</strong></a></nav>
+		</div>
+	</div>
+	</main>
+
+	<footer class="pie">
+		<div class="contenedor">
+			<span>© 2026 Daniela Ávila Brenes · AZ-0163 Gestión y Visualización de Datos · UCR</span>
+			<span><a href="index.html">Volver al portafolio</a></span>
+		</div>
+	</footer>
+
+	<a href="#arriba" class="arriba" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></a>
+
+	<script src="assets/js/portafolio.js"></script>
+</body>
+</html>

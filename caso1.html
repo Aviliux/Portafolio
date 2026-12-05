@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+	Portafolio de Daniela Ávila Brenes · AZ-0163 Gestión y Visualización de Datos · UCR · II Ciclo 2026
+	Base: Massively by HTML5 UP (html5up.net, licencia CCA 3.0). Diseño y estilos propios en assets/css/estilo.css
+-->
+<html lang="es">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Caso 1 · Rentabilidad por segmento · Portafolio de Daniela Ávila Brenes</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+	<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+	<link rel="stylesheet" href="assets/css/estilo.css" />
+</head>
+<body>
+
+	<header class="cabecera">
+		<div class="contenedor">
+			<a href="index.html" class="marca"><span class="monograma">DA</span>Daniela Ávila</a>
+			<button class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i class="fas fa-bars"></i></button>
+			<nav aria-label="Principal">
+				<ul class="menu" id="menu">
+					<li><a href="index.html">Inicio</a></li>
+					<li><a href="index.html#proyectos">Proyectos</a></li>
+					<li><a href="caso1.html" class="activo">Caso 1</a></li>
+					<li><a href="caso2.html">Caso 2</a></li>
+					<li><a href="caso3.html">Caso 3</a></li>
+					<li><a href="index.html#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+	<section class="seccion oscura cuadricula-fondo caso-hero" id="arriba">
+		<div class="contenedor">
+			<nav class="miga" aria-label="Ruta de navegación">
+				<a href="index.html"><i class="fas fa-home"></i> Portafolio</a><span>/</span><a href="index.html#proyectos">Proyectos</a><span>/</span>Caso 1
+			</nav>
+							<header class="major">
+								<span class="date">Caso 1 · II Ciclo 2026</span>
+								<h1>Rentabilidad por segmento de cliente</h1>
+								<p>Perfilamiento, diagnóstico y visualización de dos bases de ventas para entender qué segmento
+								genera más valor y no solo más volumen.</p>
+							</header>
+							<ul class="etiquetas"><li>Power BI</li><li>Power Query</li><li>Perfilamiento</li><li>Storytelling</li></ul>
+							
+		</div>
+	</section>
+
+	<div class="contenedor caso-layout">
+		<nav aria-label="Fases del caso">
+			<ul class="fases"><li><a href="#problema">1. Problema</a></li><li><a href="#obtencion">2. Obtención</a></li><li><a href="#etl">3. Limpieza y ETL</a></li><li><a href="#modelado">4. Modelado</a></li><li><a href="#visualizacion">5. Visualización</a></li><li><a href="#hallazgos">6. Hallazgos</a></li><li><a href="#documentacion">7. Documentación</a></li></ul>
+		</nav>
+		<div class="caso-contenido">
+
+
+							<div class="fase" id="problema">
+								<h3>1. Definición del problema y pregunta</h3>
+								<p>Una empresa comercial registra en dos archivos las transacciones de venta y entrega de sus productos.
+								El diagnóstico inicial mostró que el segmento que más vende no necesariamente es el que mejor margen genera.</p>
+								<blockquote><strong>Pregunta de investigación:</strong> ¿Qué segmento de cliente (Consumer, Corporate, Home Office)
+								es más rentable y cómo varía esa rentabilidad por región a lo largo del tiempo?</blockquote>
+							</div>
+
+							<div class="fase" id="obtencion">
+								<h3>2. Obtención de datos</h3>
+								<p>Se trabajó con dos archivos (Dataset1 y Dataset2) con la misma estructura de 21 columnas,
+								que corresponden a un mismo esquema de transacciones de venta. Ambos se cargaron en Power BI
+								y se inspeccionaron con la herramienta de transformación de datos.</p>
+							</div>
+
+							<div class="fase" id="etl">
+								<h3>3. Limpieza y transformación (ETL)</h3>
+								<div class="table-wrapper">
+									<table>
+										<thead><tr><th>Hallazgo</th><th>Decisión</th></tr></thead>
+										<tbody>
+											<tr><td>Columnas numéricas y de texto cargadas como texto</td><td>Tipificación correcta de cada columna</td></tr>
+											<tr><td>Código postal sin el cero inicial (06824 → 6824)</td><td>Columna personalizada con <code>Text.PadStart(Text.From([Postal Code]),5,"0")</code></td></tr>
+											<tr><td>“Class” repetido en Ship Mode</td><td>Reemplazo de valores para dejar solo el modo de envío</td></tr>
+											<tr><td>Country con un único valor (Estados Unidos)</td><td>Columna eliminada: no aporta variabilidad</td></tr>
+											<tr><td>Row ID sin significado de negocio</td><td>Columna eliminada</td></tr>
+											<tr><td>8 pedidos con “-” en Quantity, Sales, Discount y Profit</td><td>Filas eliminadas: información no recuperable</td></tr>
+											<tr><td>89 filas aparentemente duplicadas</td><td>Se conservaron: tienen Sales, Quantity, Discount, Profit y producto distintos</td></tr>
+											<tr><td>Order ID y Product ID compuestos</td><td>Separados en columnas (país, año, ID) para diferenciar líneas</td></tr>
+											<tr><td>City y State por separado</td><td>Combinadas en “City, State”</td></tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+
+							<div class="fase" id="modelado">
+								<h3>4. Modelado de datos</h3>
+								<p>Las dos bases se integraron en una sola tabla de ventas, con el año extraído del Order ID
+								para analizar la evolución temporal por segmento, región, categoría y subcategoría.</p>
+								<!-- TODO: si tenés captura de la vista de modelo, agregala aquí -->
+							</div>
+
+							<div class="fase" id="visualizacion">
+								<h3>5. Visualización</h3>
+								<p>Dashboard interactivo en Power BI con enfoque de storytelling, que compara ventas y ganancias
+								por segmento, región, subcategoría y año.</p>
+								<figure>
+									<img src="images/caso1/dashboard.png" alt="Dashboard de Power BI con ventas y ganancias por segmento, región, subcategoría y año" />
+									<figcaption>Figura 1. Dashboard interactivo del caso 1 en Power BI.</figcaption>
+								</figure>
+							</div>
+
+							<div class="fase" id="hallazgos">
+								<h3>6. Hallazgos y recomendaciones</h3>
+								<div class="cifras">
+									<div><span>50,6 %</span><small>Ventas de Consumer</small></div>
+									<div><span>11,7 %</span><small>Margen de Consumer (el menor)</small></div>
+									<div><span>14,1 %</span><small>Margen de Home Office (el mayor)</small></div>
+									<div><span>7,8 %</span><small>Margen de Central</small></div>
+								</div>
+								<div class="table-wrapper">
+									<table>
+										<thead><tr><th>Segmento</th><th>Ventas (USD)</th><th>% de las ventas</th><th>% de la ganancia</th><th>Margen</th></tr></thead>
+										<tbody>
+											<tr><td>Consumer</td><td>1.169.507</td><td>50,6 %</td><td>47,3 %</td><td>11,7 %</td></tr>
+											<tr><td>Corporate</td><td>710.958</td><td>30,8 %</td><td>31,8 %</td><td>12,9 %</td></tr>
+											<tr><td>Home Office</td><td>431.165</td><td>18,7 %</td><td>21,0 %</td><td>14,1 %</td></tr>
+											<tr><td><strong>Total</strong></td><td><strong>2.311.630</strong></td><td>100 %</td><td>100 %</td><td><strong>12,5 %</strong></td></tr>
+										</tbody>
+									</table>
+								</div>
+								<ul>
+									<li><strong>Vender más no es ganar más:</strong> Consumer genera la mitad de las ventas, pero tiene el menor margen (11,7 %). Home Office vende menos y gana más por cada dólar vendido (14,1 %).</li>
+									<li><strong>Subcategorías:</strong> Copiers, Phones y Accessories aportan la mayor ganancia. Tables (−17.862 USD), Bookcases (−3.463 USD) y Supplies (−1.187 USD) pierden dinero, y Tables pierde en los tres segmentos.</li>
+									<li><strong>Regiones:</strong> West y East concentran el 61 % de las ventas y tienen los mejores márgenes (15,0 % y 13,6 %). Central vende el 21,7 % pero tiene el margen más bajo (7,8 %); South aporta el 17,0 % de las ventas.</li>
+									<li><strong>Tiempo:</strong> en 2022 las ventas cayeron un 5,8 %, pero la ganancia subió un 18,3 %. Desde entonces ambas crecen hasta 2024. La ganancia de Corporate cae un 13,5 % en 2024, mientras Consumer y Home Office siguen subiendo.</li>
+								</ul>
+								<p><strong>Recomendaciones:</strong> usar el margen, y no solo el volumen, como indicador de decisión; revisar precios y descuentos
+								de Tables, Bookcases y Supplies; atender la rentabilidad de Central, que vende bastante pero gana poco, y las ventas de South;
+								y analizar la caída de la ganancia de Corporate en 2024.</p>
+							</div>
+
+							<div class="fase" id="documentacion">
+								<h3>7. Documentación</h3>
+								<p>Los archivos del proyecto están en el repositorio de GitHub:</p>
+								<ul>
+									<li><a href="https://github.com/Aviliux/Portafolio/tree/main/archivos">Archivos del portafolio en GitHub</a></li>
+									<li>Informe completo (.docx / .pdf)</li>
+									<li><a href="archivos/caso1.pbix" download>Descargar el archivo de Power BI (.pbix)</a></li>
+								</ul>
+								<ul class="actions">
+									<li><a href="https://github.com/Aviliux" class="button"><i class="fab fa-github"></i> Ver en GitHub</a></li>
+								</ul>
+							</div>
+			<nav class="paginacion" aria-label="Otros casos"><a href="index.html#proyectos"><small>← Volver a</small><strong>Todos los proyectos</strong></a><a href="caso2.html" class="sig"><small>Siguiente caso →</small><strong>Una constelación para el comercio minorista</strong></a></nav>
+		</div>
+	</div>
+	</main>
+
+	<footer class="pie">
+		<div class="contenedor">
+			<span>© 2026 Daniela Ávila Brenes · AZ-0163 Gestión y Visualización de Datos · UCR</span>
+			<span><a href="index.html">Volver al portafolio</a></span>
+		</div>
+	</footer>
+
+	<a href="#arriba" class="arriba" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></a>
+
+	<script src="assets/js/portafolio.js"></script>
+</body>
+</html>
