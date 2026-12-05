@@ -29,20 +29,6 @@ Tres casos de análisis documentados de la pregunta a la recomendación. Cada un
 | 2 | ContosoRetailDW | Almacén de datos de demostración de Microsoft. Se usaron FactSales, FactOnlineSales y FactInventory. |
 | 3 | `Superstore_Dataset.xlsx` | Hojas Orders (5.899 líneas, 2019–2020) y Returns. |
 
-## Estructura del repositorio
-
-```
-├── index.html            Página principal del portafolio
-├── caso1.html            Caso 1 · Rentabilidad por segmento
-├── caso2.html            Caso 2 · Constelación de hechos en ContosoRetailDW
-├── caso3.html            Caso 3 · SuperStore con Python
-├── assets/
-│   ├── css/estilo.css    Estilos propios (paleta verde oliva)
-│   └── js/portafolio.js  Interacciones: filtros, pestañas, visor de imágenes
-├── images/               Capturas de dashboards, modelos y gráficos
-└── archivos/             Dashboards de Power BI (.pbix) para descargar
-```
-
 ## Cómo usar los archivos
 
 **Ver el sitio en tu computadora:** descargá el repositorio y abrí `index.html` en el navegador, o usá la extensión
