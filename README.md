@@ -4,7 +4,7 @@ Portafolio digital de **Daniela Ávila Brenes** (C10780), desarrollado para el c
 de la Escuela de Economía Agrícola y Agronegocios, Universidad de Costa Rica, Sede Rodrigo Facio · II Ciclo 2026.
 Docente: Melissa Gamboa Naranjo.
 
-🌐 **Ver el portafolio:** [https://aviliux.github.io/Portafolio/  ](https://aviliux.github.io/Portafolio/)
+🌐 **Ver el portafolio:** (https://aviliux.github.io/Portafolio/)
 👩‍💻 **GitHub:** https://github.com/Aviliux
 
 ---
