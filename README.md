@@ -57,8 +57,6 @@ e indicar su ruta en *Archivo → Opciones y configuración → Opciones → Scr
 ## Créditos
 
 - Diseño propio construido a partir de la plantilla [Massively](https://html5up.net/massively) de HTML5 UP (licencia CCA 3.0).
-- Tipografías IBM Plex Sans e IBM Plex Mono (Google Fonts) e íconos de Font Awesome.
-- Paleta de colores "April": `#CACDA5` `#99A285` `#4E4F3D` `#636851` `#A3A277` `#A0B179`.
 
 ---
 
