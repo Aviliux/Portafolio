@@ -4,7 +4,7 @@ Portafolio digital de **Daniela Ávila Brenes** (C10780), desarrollado para el c
 de la Escuela de Economía Agrícola y Agronegocios, Universidad de Costa Rica, Sede Rodrigo Facio · II Ciclo 2026.
 Docente: Melissa Gamboa Naranjo.
 
-🌐 **Ver el portafolio:** https://aviliux.github.io/Portafolio/  
+🌐 **Ver el portafolio:** [https://aviliux.github.io/Portafolio/  ](https://aviliux.github.io/Portafolio/)
 👩‍💻 **GitHub:** https://github.com/Aviliux
 
 ---
@@ -16,9 +16,9 @@ Tres casos de análisis documentados de la pregunta a la recomendación. Cada un
 
 | Caso | Pregunta de análisis | Hallazgo principal | Herramientas |
 |:---:|---|---|---|
-| **1** · [Ver caso](caso1.html) | ¿Qué segmento de cliente es más rentable y cómo varía por región y año? | Consumer genera el 50,6 % de las ventas, pero tiene el menor margen (11,7 %). Tables pierde dinero en los tres segmentos. | Power BI, Power Query |
-| **2** · [Ver caso](caso2.html) | ¿Cómo evolucionan las ventas, qué peso tiene el canal en línea y qué productos acumulan inventario? | Las ventas caen cerca de un 18 % entre 2007 y 2009, sobre todo en tiendas físicas. El canal en línea se mantiene cerca del 22 %. | SQL Server, Power Query, Power BI |
-| **3** · [Ver caso](caso3.html) | ¿Qué explica el beneficio, dónde hay más devoluciones y qué ventas se esperan? | La subcategoría es lo que más explica el beneficio. West devuelve el 12,7 % de sus pedidos frente a un 2,8–3,1 % en las demás regiones. | Power BI, DAX, Python |
+| **1** · [Ver caso](archivo/caso1.pdf) | ¿Qué segmento de cliente es más rentable y cómo varía por región y año? | Consumer genera el 50,6 % de las ventas, pero tiene el menor margen (11,7 %). Tables pierde dinero en los tres segmentos. | Power BI, Power Query |
+| **2** · [Ver caso](archivo/caso2.pdf) | ¿Cómo evolucionan las ventas, qué peso tiene el canal en línea y qué productos acumulan inventario? | Las ventas caen cerca de un 18 % entre 2007 y 2009, sobre todo en tiendas físicas. El canal en línea se mantiene cerca del 22 %. | SQL Server, Power Query, Power BI |
+| **3** · [Ver caso](archivo/caso3.pdf) | ¿Qué explica el beneficio, dónde hay más devoluciones y qué ventas se esperan? | La subcategoría es lo que más explica el beneficio. West devuelve el 12,7 % de sus pedidos frente a un 2,8–3,1 % en las demás regiones. | Power BI, DAX, Python |
 
 ## Datos utilizados
 
@@ -57,8 +57,6 @@ e indicar su ruta en *Archivo → Opciones y configuración → Opciones → Scr
 ## Créditos
 
 - Diseño propio construido a partir de la plantilla [Massively](https://html5up.net/massively) de HTML5 UP (licencia CCA 3.0).
-- Tipografías IBM Plex Sans e IBM Plex Mono (Google Fonts) e íconos de Font Awesome.
-- Paleta de colores "April": `#CACDA5` `#99A285` `#4E4F3D` `#636851` `#A3A277` `#A0B179`.
 
 ---
 
