@@ -4,7 +4,8 @@ Portafolio digital de **Daniela Ávila Brenes** (C10780), desarrollado para el c
 de la Escuela de Economía Agrícola y Agronegocios, Universidad de Costa Rica, Sede Rodrigo Facio · II Ciclo 2026.
 Docente: Melissa Gamboa Naranjo.
 
-🌐 **Ver el portafolio:** [https://aviliux.github.io/Portafolio/  ](https://aviliux.github.io/Portafolio/)
+🌐 **Ver el portafolio:** (https://aviliux.github.io/Portafolio/)
+
 👩‍💻 **GitHub:** https://github.com/Aviliux
 
 ---
@@ -27,20 +28,6 @@ Tres casos de análisis documentados de la pregunta a la recomendación. Cada un
 | 1 | `Dataset1.xlsx` + `Dataset2.xlsx` | Dos bases de ventas minoristas tipo Superstore (10.084 filas), unidas y depuradas en Power Query. |
 | 2 | ContosoRetailDW | Almacén de datos de demostración de Microsoft. Se usaron FactSales, FactOnlineSales y FactInventory. |
 | 3 | `Superstore_Dataset.xlsx` | Hojas Orders (5.899 líneas, 2019–2020) y Returns. |
-
-## Estructura del repositorio
-
-```
-├── index.html            Página principal del portafolio
-├── caso1.html            Caso 1 · Rentabilidad por segmento
-├── caso2.html            Caso 2 · Constelación de hechos en ContosoRetailDW
-├── caso3.html            Caso 3 · SuperStore con Python
-├── assets/
-│   ├── css/estilo.css    Estilos propios (paleta verde oliva)
-│   └── js/portafolio.js  Interacciones: filtros, pestañas, visor de imágenes
-├── images/               Capturas de dashboards, modelos y gráficos
-└── archivos/             Dashboards de Power BI (.pbix) para descargar
-```
 
 ## Cómo usar los archivos
 
